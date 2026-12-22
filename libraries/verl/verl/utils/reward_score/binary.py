@@ -76,7 +76,7 @@ def compute_score(solution_str, ground_truth, extra_info):
     brier_score = 0.25
     format_reward = 0.0
     
-    if probability and probability >= -0.1 and probability <= 1.1:
+    if probability is not None and probability >= -0.1 and probability <= 1.1:
         brier_score = calculate_brier_score(probability, resolution)
         format_reward = 0
     else:

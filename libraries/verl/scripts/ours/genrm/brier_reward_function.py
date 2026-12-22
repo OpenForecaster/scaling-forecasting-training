@@ -334,7 +334,7 @@ def compute_score_binary(solution_dict, resolution):
     brier_score = 0.25
     format_reward = 0.0
     
-    if probability and probability >= -0.1 and probability <= 1.1:
+    if probability is not None and probability >= -0.1 and probability <= 1.1:
         brier_score = calculate_brier_score_binary(probability, resolution)
         format_reward = 0
     else:
